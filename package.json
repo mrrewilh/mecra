@@ -1,0 +1,15 @@
+{
+  "name": "mecra",
+  "version": "0.1.8",
+  "private": true,
+  "description": "Mecra - Turkish Nuvio plugin",
+  "scripts": {
+    "build": "node build.js",
+    "build:watch": "node build.js --watch",
+    "pretest": "node build.js",
+    "test": "node scripts/test-providers.js",
+    "test:provider": "node scripts/test-providers.js",
+    "debug": "node scripts/nuvio-debug.js"
+  },
+  "license": "GPL-3.0"
+}

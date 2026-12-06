@@ -1,0 +1,7 @@
+node_modules/
+.deps/node_modules/
+.deps/gui/
+.deps/runtime/
+reference/
+*.log
+.DS_Store
