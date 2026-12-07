@@ -40,6 +40,7 @@ async function buildProvider(name, minify) {
       outfile,
       format: 'cjs',
       platform: 'neutral',
+      nodePaths: [path.join(__dirname, '.deps', 'node_modules')],
       target: 'es2016',
       minify,
       sourcemap: false,

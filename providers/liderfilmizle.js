@@ -1,4 +1,4 @@
-/** Mecra provider: liderfilmizle | v0.1.9 */
+/** Mecra provider: liderfilmizle | v0.2.0 */
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __commonJS = (cb, mod) => function __require() {
   try {
@@ -61,7 +61,9 @@ var require_config = __commonJS({
         aniziumApi: "https://api.anizium.co",
         aniziumSite: "https://anizium.co",
         justanimeApi: "https://core.justanime.to/api",
-        justanimeSite: "https://justanime.to"
+        justanimeSite: "https://justanime.to",
+        webfilmizle: "https://webfilmizle.com",
+        hotstream: "https://hotstream.club"
       }
     };
   }

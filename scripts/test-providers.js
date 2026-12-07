@@ -51,7 +51,10 @@ const cases = [
   { name: 'justanime', id: '1429', type: 'tv', season: 3, episode: 15, label: 'Attack on Titan S3E15' },
   { name: 'justanime', id: '209867', type: 'tv', season: 1, episode: 30, label: 'Frieren S1E30' },
   { name: 'justanime', id: '120089', type: 'tv', season: 1, episode: 20, label: 'SPY x FAMILY S1E20' },
-  { name: 'justanime', id: '129', type: 'movie', label: 'Spirited Away' }
+  { name: 'justanime', id: '129', type: 'movie', label: 'Spirited Away' },
+  { name: 'webfilmizle', id: '872585', type: 'movie', label: 'Oppenheimer' },
+  { name: 'webfilmizle', id: '693134', type: 'movie', label: 'Dune Part Two' },
+  { name: 'webfilmizle', id: '414906', type: 'movie', label: 'The Batman' }
 ];
 
 async function probe(stream) {

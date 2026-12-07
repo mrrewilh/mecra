@@ -29,6 +29,8 @@ module.exports = {
     aniziumApi: 'https://api.anizium.co',
     aniziumSite: 'https://anizium.co',
     justanimeApi: 'https://core.justanime.to/api',
-    justanimeSite: 'https://justanime.to'
+    justanimeSite: 'https://justanime.to',
+    webfilmizle: 'https://webfilmizle.com',
+    hotstream: 'https://hotstream.club'
   }
 };
