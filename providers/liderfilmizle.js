@@ -1,4 +1,4 @@
-/** Mecra provider: liderfilmizle | v0.1.8 */
+/** Mecra provider: liderfilmizle | v0.1.9 */
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __commonJS = (cb, mod) => function __require() {
   try {
@@ -59,7 +59,9 @@ var require_config = __commonJS({
         cizgimax: "https://cizgimax.online",
         tauVideo: "https://tau-video.xyz",
         aniziumApi: "https://api.anizium.co",
-        aniziumSite: "https://anizium.co"
+        aniziumSite: "https://anizium.co",
+        justanimeApi: "https://core.justanime.to/api",
+        justanimeSite: "https://justanime.to"
       }
     };
   }
@@ -491,15 +493,65 @@ function resolveVod(sourceUrl, pageUrl) {
     };
   });
 }
+function directPlayer(html, sourceUrl) {
+  return __async(this, null, function* () {
+    var config2 = html.match(/(?:var\s+)?CFG\s*=\s*\{([\s\S]*?)\n\s*\};/);
+    if (!config2) return null;
+    var block = config2[1];
+    var src = block.match(/src:\s*["']([^"']+)["']/);
+    if (!src) return null;
+    var url = src[1].replace(/\\u0026/g, "&").replace(/\\\//g, "/");
+    if (!/^https?:/i.test(url)) return null;
+    var probe = yield http.fetchText(url, { headers: http.headers() });
+    if (!probe) return null;
+    probe = probe.trim();
+    if (probe.indexOf("http") === 0 && probe.indexOf("#EXTM3U") !== 0) {
+      url = probe.split(/\r?\n/)[0];
+      probe = yield http.fetchText(url, { headers: http.headers() });
+      if (!probe || probe.indexOf("#EXTM3U") !== 0) return null;
+    } else if (probe.indexOf("#EXTM3U") !== 0) {
+      return null;
+    }
+    var subtitles = [];
+    var subsBlock = block.match(/subs:\s*(\[[^\]]*\])/);
+    if (subsBlock) {
+      try {
+        var list = JSON.parse(subsBlock[1].replace(/\\u0026/g, "&").replace(/\\\//g, "/"));
+        for (var i = 0; i < list.length; i++) {
+          var sub = list[i];
+          if (!sub || !sub.url) continue;
+          subtitles.push({
+            id: "lider-sub-" + subtitles.length,
+            url: absoluteUrl(sub.url, sourceUrl),
+            lang: sub.lang || "tr",
+            label: sub.label || "Altyaz\u0131"
+          });
+        }
+      } catch (e) {
+      }
+    }
+    return {
+      url,
+      quality: "1080p",
+      subtitles,
+      headers: http.headers({ Referer: sourceUrl })
+    };
+  });
+}
 function resolveEmbed(sourceUrl, pageUrl) {
   return __async(this, null, function* () {
-    var html = yield http.fetchText(sourceUrl, { headers: pageHeaders({ Referer: pageUrl }) });
-    if (!html) return null;
-    var iframe = html.match(/<iframe[^>]+src=["']([^"']+)["']/i);
-    var innerUrl = iframe ? iframe[1] : "";
-    if (!innerUrl) {
-      var guessed = html.match(/https:\/\/[^"']*\/embed-[^"']+\.html/i);
-      innerUrl = guessed ? guessed[0] : "";
+    var innerUrl = "";
+    for (var attempt = 0; attempt < 3 && !innerUrl; attempt++) {
+      var html = yield http.fetchText(sourceUrl, { headers: pageHeaders({ Referer: pageUrl }) });
+      if (!html) continue;
+      var direct = yield directPlayer(html, sourceUrl);
+      if (direct) return direct;
+      var iframe = html.match(/<iframe[^>]+src=["']([^"']+)["']/i);
+      innerUrl = iframe ? iframe[1] : "";
+      if (!innerUrl) {
+        var guessed = html.match(/https:\/\/[^"']*\/embed-[^"']+\.html/i);
+        innerUrl = guessed ? guessed[0] : "";
+      }
     }
     if (!innerUrl) return null;
     innerUrl = absoluteUrl(innerUrl, sourceUrl);

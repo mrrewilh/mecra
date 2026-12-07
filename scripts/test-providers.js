@@ -45,7 +45,13 @@ const cases = [
   { name: 'cizgimax', id: '37854', type: 'tv', season: 23, episode: 1173, label: 'One Piece S23E1173' },
   { name: 'cizgimax', id: '46260', type: 'tv', season: 1, episode: 1, label: 'Naruto S1E1' },
   { name: 'cizgimax', id: '65334', type: 'tv', season: 6, episode: 26, label: 'Miraculous S6E26' },
-  { name: 'cizgimax', id: '46922', type: 'tv', season: 1, episode: 1, label: 'Ben 10 Omniverse S1E1' }
+  { name: 'cizgimax', id: '46922', type: 'tv', season: 1, episode: 1, label: 'Ben 10 Omniverse S1E1' },
+  { name: 'justanime', id: '37854', type: 'tv', season: 1, episode: 1, label: 'One Piece S1E1' },
+  { name: 'justanime', id: '37854', type: 'tv', season: 23, episode: 1173, label: 'One Piece S23E1173' },
+  { name: 'justanime', id: '1429', type: 'tv', season: 3, episode: 15, label: 'Attack on Titan S3E15' },
+  { name: 'justanime', id: '209867', type: 'tv', season: 1, episode: 30, label: 'Frieren S1E30' },
+  { name: 'justanime', id: '120089', type: 'tv', season: 1, episode: 20, label: 'SPY x FAMILY S1E20' },
+  { name: 'justanime', id: '129', type: 'movie', label: 'Spirited Away' }
 ];
 
 async function probe(stream) {

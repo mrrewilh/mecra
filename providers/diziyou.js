@@ -1,4 +1,4 @@
-/** Mecra provider: diziyou | v0.1.8 */
+/** Mecra provider: diziyou | v0.1.9 */
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __commonJS = (cb, mod) => function __require() {
   try {
@@ -59,7 +59,9 @@ var require_config = __commonJS({
         cizgimax: "https://cizgimax.online",
         tauVideo: "https://tau-video.xyz",
         aniziumApi: "https://api.anizium.co",
-        aniziumSite: "https://anizium.co"
+        aniziumSite: "https://anizium.co",
+        justanimeApi: "https://core.justanime.to/api",
+        justanimeSite: "https://justanime.to"
       }
     };
   }

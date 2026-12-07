@@ -27,6 +27,8 @@ module.exports = {
     cizgimax: 'https://cizgimax.online',
     tauVideo: 'https://tau-video.xyz',
     aniziumApi: 'https://api.anizium.co',
-    aniziumSite: 'https://anizium.co'
+    aniziumSite: 'https://anizium.co',
+    justanimeApi: 'https://core.justanime.to/api',
+    justanimeSite: 'https://justanime.to'
   }
 };

@@ -10,6 +10,7 @@ Turkish Nuvio plugin: movies, series, anime, and cartoons.
 | DiziYou | TV | separate TR sub/dub rows (diziyou.love) |
 | YabancıDizi | TV | VidMoly HLS |
 | ÇizgiMax | anime/cartoon | Dzen/Tau MP4, site HLS relay, embeds |
+| JustAnime | movie + TV anime | Anilist catalog, sub/dub 1080p HLS, 2 servers |
 | HDFilmCehennemi | movie + TV | **disabled** — site is Cloudflare-challenged |
 | Anizium | anime | **disabled** — site now requires a premium login |
 
@@ -39,14 +40,14 @@ can emulate Nuvio's 1 MB fetch cap and 60 s timeout:
 
 ```bash
 # One provider
-npm run debug -- mecra/anizium 37854 tv 23 1173 --trace
+npm run debug -- mecra/justanime 37854 tv 23 1173 --trace
 
-# Compare Mecra with an Anthology provider
+# Compare two providers
 npm run debug -- compare 37854 tv 23 1173 \
-  --providers mecra/anizium,anthology/anizium --trace
+  --providers mecra/justanime,mecra/cizgimax --trace
 
 # JSON output
-npm run debug -- compare 37854 tv 23 1173 --providers mecra/anizium,anthology/anizium --json
+npm run debug -- compare 37854 tv 23 1173 --providers mecra/justanime,mecra/cizgimax --json
 ```
 
 It reports time, request count, downloaded bytes, truncation, stream count, and
