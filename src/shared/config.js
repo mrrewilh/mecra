@@ -33,6 +33,7 @@ module.exports = {
     webfilmizle: 'https://webfilmizle.com',
     hotstream: 'https://hotstream.club',
     kotoplay: 'https://kotoplay.to',
-    megaplay: 'https://megaplay.buzz'
+    megaplay: 'https://megaplay.buzz',
+    anigato: 'https://anigato.lol'
   }
 };

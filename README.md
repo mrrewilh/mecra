@@ -13,6 +13,7 @@ Turkish Nuvio plugin: movies, series, anime, and cartoons.
 | JustAnime | movie + TV anime | Anilist catalog, sub/dub 1080p HLS, 2 servers |
 | WebFilmİzle | movie | Türkçe dublaj 1080p HLS, tek part |
 | KotoPlay | movie + TV anime | Anilist kataloğu, ham 1080p HLS, yumuşak altyazı |
+| AniGato | movie + TV anime | Anilist kataloğu, ham 1080p HLS, Türkçe altyazı seçeneği |
 | HDFilmCehennemi | movie + TV | **disabled** — site is Cloudflare-challenged |
 | Anizium | anime | **disabled** — site now requires a premium login |
 

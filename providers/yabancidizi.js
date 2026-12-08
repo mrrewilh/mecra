@@ -1,4 +1,4 @@
-/** Mecra provider: yabancidizi | v0.2.1 */
+/** Mecra provider: yabancidizi | v0.2.2 */
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __commonJS = (cb, mod) => function __require() {
   try {
@@ -65,7 +65,8 @@ var require_config = __commonJS({
         webfilmizle: "https://webfilmizle.com",
         hotstream: "https://hotstream.club",
         kotoplay: "https://kotoplay.to",
-        megaplay: "https://megaplay.buzz"
+        megaplay: "https://megaplay.buzz",
+        anigato: "https://anigato.lol"
       }
     };
   }

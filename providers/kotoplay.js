@@ -1,4 +1,4 @@
-/** Mecra provider: kotoplay | v0.2.1 */
+/** Mecra provider: kotoplay | v0.2.2 */
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __commonJS = (cb, mod) => function __require() {
   try {
@@ -65,7 +65,8 @@ var require_config = __commonJS({
         webfilmizle: "https://webfilmizle.com",
         hotstream: "https://hotstream.club",
         kotoplay: "https://kotoplay.to",
-        megaplay: "https://megaplay.buzz"
+        megaplay: "https://megaplay.buzz",
+        anigato: "https://anigato.lol"
       }
     };
   }
@@ -7109,22 +7110,25 @@ function getStreams(id, mediaType, season, episode) {
       }
       var sources = yield servers(chapter.id);
       var streams = [];
-      for (var s = 0; s < sources.length && streams.length < 2; s++) {
+      var seenLang = {};
+      for (var s = 0; s < sources.length; s++) {
         var source = sources[s];
+        if (seenLang[source.lang]) continue;
+        seenLang[source.lang] = true;
         var resolved = yield resolveSource(source.link);
         if (!resolved) continue;
         var dubbed = source.lang === "dub";
-        var label = dubbed ? "T\xFCrk\xE7e Dublaj" : "T\xFCrk\xE7e Altyaz\u0131l\u0131";
+        var label = dubbed ? "Dub" : "Sub";
         var url = resolved.url.indexOf("#") === -1 ? resolved.url + "#.m3u8" : resolved.url;
         var headers = megaHeaders();
         streams.push({
           name: "KotoPlay - " + label,
-          title: label + " (1080p) - " + (dubbed ? "dublajl\u0131 ses" : "altyaz\u0131 Nuvio\u2019dan se\xE7ilir"),
+          title: label + " (1080p)" + (dubbed ? "" : " - altyaz\u0131 Nuvio\u2019dan se\xE7ilir"),
           url,
           quality: "1080p",
           format: "hls",
           isHls: true,
-          language: dubbed ? "tr" : "ja",
+          language: "en",
           provider: "kotoplay",
           headers,
           behaviorHints: { notWebReady: true, proxyHeaders: { request: headers } },

@@ -57,7 +57,9 @@ const cases = [
   { name: 'webfilmizle', id: '414906', type: 'movie', label: 'The Batman' },
   { name: 'kotoplay', id: '37854', type: 'tv', season: 1, episode: 1, label: 'One Piece S1E1' },
   { name: 'kotoplay', id: '209867', type: 'tv', season: 1, episode: 1, label: 'Frieren S1E1' },
-  { name: 'kotoplay', id: '129', type: 'movie', label: 'Spirited Away' }
+  { name: 'kotoplay', id: '129', type: 'movie', label: 'Spirited Away' },
+  { name: 'anigato', id: '37854', type: 'tv', season: 23, episode: 1175, label: 'One Piece S23E1175' },
+  { name: 'anigato', id: '209867', type: 'tv', season: 1, episode: 1, label: 'Frieren S1E1' }
 ];
 
 async function probe(stream) {

@@ -215,22 +215,25 @@ async function getStreams(id, mediaType, season, episode) {
 
     var sources = await servers(chapter.id);
     var streams = [];
-    for (var s = 0; s < sources.length && streams.length < 2; s++) {
+    var seenLang = {};
+    for (var s = 0; s < sources.length; s++) {
       var source = sources[s];
+      if (seenLang[source.lang]) continue;
+      seenLang[source.lang] = true;
       var resolved = await resolveSource(source.link);
       if (!resolved) continue;
       var dubbed = source.lang === 'dub';
-      var label = dubbed ? 'Türkçe Dublaj' : 'Türkçe Altyazılı';
+      var label = dubbed ? 'Dub' : 'Sub';
       var url = resolved.url.indexOf('#') === -1 ? resolved.url + '#.m3u8' : resolved.url;
       var headers = megaHeaders();
       streams.push({
         name: 'KotoPlay - ' + label,
-        title: label + ' (1080p) - ' + (dubbed ? 'dublajlı ses' : 'altyazı Nuvio’dan seçilir'),
+        title: label + ' (1080p)' + (dubbed ? '' : ' - altyazı Nuvio’dan seçilir'),
         url: url,
         quality: '1080p',
         format: 'hls',
         isHls: true,
-        language: dubbed ? 'tr' : 'ja',
+        language: 'en',
         provider: 'kotoplay',
         headers: headers,
         behaviorHints: { notWebReady: true, proxyHeaders: { request: headers } },
