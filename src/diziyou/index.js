@@ -142,8 +142,8 @@ function buildStreams(info, html, episodeUrl) {
 
   if (hasSub) {
     streams.push({
-      name: 'DiziYou',
-      title: 'DiziYou - Türkçe Altyazılı (1080p)',
+      name: 'DiziYou - Türkçe Altyazılı',
+      title: 'Türkçe Altyazılı (1080p) - altyazı Nuvio’dan seçilir',
       url: STORAGE + '/episodes/' + itemId + '/play.m3u8',
       quality: '1080p',
       format: 'hls',
@@ -158,8 +158,8 @@ function buildStreams(info, html, episodeUrl) {
 
   if (hasDub) {
     streams.push({
-      name: 'DiziYou',
-      title: 'DiziYou - Türkçe Dublaj (1080p)',
+      name: 'DiziYou - Türkçe Dublaj',
+      title: 'Türkçe Dublaj (1080p) - dublajlı ses, altyazı yok',
       url: STORAGE + '/episodes/' + itemId + '_tr/play.m3u8',
       quality: '1080p',
       format: 'hls',
@@ -168,14 +168,14 @@ function buildStreams(info, html, episodeUrl) {
       provider: 'diziyou',
       headers: headers,
       behaviorHints: { notWebReady: true, proxyHeaders: { request: headers } },
-      subtitles: subs
+      subtitles: []
     });
   }
 
   if (streams.length === 0) {
     streams.push({
-      name: 'DiziYou',
-      title: 'DiziYou - Türkçe (1080p)',
+      name: 'DiziYou - Türkçe',
+      title: 'Türkçe (1080p)',
       url: STORAGE + '/episodes/' + itemId + '/play.m3u8',
       quality: '1080p',
       format: 'hls',

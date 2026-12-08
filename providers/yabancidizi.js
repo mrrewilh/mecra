@@ -1,4 +1,4 @@
-/** Mecra provider: yabancidizi | v0.2.0 */
+/** Mecra provider: yabancidizi | v0.2.1 */
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __commonJS = (cb, mod) => function __require() {
   try {
@@ -63,7 +63,9 @@ var require_config = __commonJS({
         justanimeApi: "https://core.justanime.to/api",
         justanimeSite: "https://justanime.to",
         webfilmizle: "https://webfilmizle.com",
-        hotstream: "https://hotstream.club"
+        hotstream: "https://hotstream.club",
+        kotoplay: "https://kotoplay.to",
+        megaplay: "https://megaplay.buzz"
       }
     };
   }
@@ -411,9 +413,10 @@ function extractVidmoly(html) {
   var match;
   while ((match = re.exec(html)) !== null) {
     var id = match[2];
-    if (seen[id]) continue;
-    seen[id] = true;
     var label = match[3].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    var key = id + "|" + label;
+    if (seen[key]) continue;
+    seen[key] = true;
     out.push({ id, label });
   }
   if (out.length === 0) {
@@ -465,10 +468,10 @@ function findEpisode(info, show, season, episode) {
 }
 function labelFor(raw) {
   var lower = String(raw || "").toLowerCase();
-  if (lower.indexOf("dublaj") !== -1) return "T\xFCrk\xE7e Dublaj";
-  if (lower.indexOf("altyaz") !== -1) return "T\xFCrk\xE7e Altyaz\u0131l\u0131";
-  if (lower.indexOf("ingilizce") !== -1) return "\u0130ngilizce Altyaz\u0131l\u0131";
-  return "T\xFCrk\xE7e Altyaz\u0131l\u0131";
+  if (lower.indexOf("ingilizce") !== -1 || lower.indexOf("ing ") !== -1) return "\u0130ngilizce Altyaz\u0131l\u0131";
+  if (/dub|dublaj/.test(lower)) return "T\xFCrk\xE7e Dublaj";
+  if (/altyaz|altyazi|sub/.test(lower)) return "T\xFCrk\xE7e Altyaz\u0131l\u0131";
+  return "T\xFCrk\xE7e";
 }
 function getStreams(id, mediaType, season, episode) {
   return __async(this, null, function* () {
@@ -485,9 +488,11 @@ function getStreams(id, mediaType, season, episode) {
         var url = yield resolveVidmoly(items[i].id);
         if (!url) continue;
         var headers = http.headers({ Referer: "https://vidmoly.biz/" });
+        var label = labelFor(items[i].label);
+        var dubbed = label.indexOf("Dublaj") !== -1;
         streams.push({
-          name: "Yabanc\u0131Dizi",
-          title: "Yabanc\u0131Dizi - " + labelFor(items[i].label) + " (1080p)",
+          name: "Yabanc\u0131Dizi - " + label,
+          title: label + " (1080p)" + (dubbed ? " - dublajl\u0131 ses, altyaz\u0131 yok" : " - altyaz\u0131 Nuvio\u2019dan se\xE7ilir"),
           url,
           quality: "1080p",
           format: "hls",

@@ -1,4 +1,4 @@
-/** Mecra provider: webfilmizle | v0.2.0 */
+/** Mecra provider: webfilmizle | v0.2.1 */
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __commonJS = (cb, mod) => function __require() {
   try {
@@ -63,7 +63,9 @@ var require_config = __commonJS({
         justanimeApi: "https://core.justanime.to/api",
         justanimeSite: "https://justanime.to",
         webfilmizle: "https://webfilmizle.com",
-        hotstream: "https://hotstream.club"
+        hotstream: "https://hotstream.club",
+        kotoplay: "https://kotoplay.to",
+        megaplay: "https://megaplay.buzz"
       }
     };
   }

@@ -31,6 +31,8 @@ module.exports = {
     justanimeApi: 'https://core.justanime.to/api',
     justanimeSite: 'https://justanime.to',
     webfilmizle: 'https://webfilmizle.com',
-    hotstream: 'https://hotstream.club'
+    hotstream: 'https://hotstream.club',
+    kotoplay: 'https://kotoplay.to',
+    megaplay: 'https://megaplay.buzz'
   }
 };

@@ -54,9 +54,10 @@ function extractVidmoly(html) {
   var match;
   while ((match = re.exec(html)) !== null) {
     var id = match[2];
-    if (seen[id]) continue;
-    seen[id] = true;
     var label = match[3].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    var key = id + '|' + label;
+    if (seen[key]) continue;
+    seen[key] = true;
     out.push({ id: id, label: label });
   }
   if (out.length === 0) {
@@ -108,10 +109,10 @@ async function findEpisode(info, show, season, episode) {
 
 function labelFor(raw) {
   var lower = String(raw || '').toLowerCase();
-  if (lower.indexOf('dublaj') !== -1) return 'Türkçe Dublaj';
-  if (lower.indexOf('altyaz') !== -1) return 'Türkçe Altyazılı';
-  if (lower.indexOf('ingilizce') !== -1) return 'İngilizce Altyazılı';
-  return 'Türkçe Altyazılı';
+  if (lower.indexOf('ingilizce') !== -1 || lower.indexOf('ing ') !== -1) return 'İngilizce Altyazılı';
+  if (/dub|dublaj/.test(lower)) return 'Türkçe Dublaj';
+  if (/altyaz|altyazi|sub/.test(lower)) return 'Türkçe Altyazılı';
+  return 'Türkçe';
 }
 
 async function getStreams(id, mediaType, season, episode) {
@@ -130,9 +131,11 @@ async function getStreams(id, mediaType, season, episode) {
       var url = await resolveVidmoly(items[i].id);
       if (!url) continue;
       var headers = http.headers({ Referer: 'https://vidmoly.biz/' });
+      var label = labelFor(items[i].label);
+      var dubbed = label.indexOf('Dublaj') !== -1;
       streams.push({
-        name: 'YabancıDizi',
-        title: 'YabancıDizi - ' + labelFor(items[i].label) + ' (1080p)',
+        name: 'YabancıDizi - ' + label,
+        title: label + ' (1080p)' + (dubbed ? ' - dublajlı ses, altyazı yok' : ' - altyazı Nuvio’dan seçilir'),
         url: url,
         quality: '1080p',
         format: 'hls',

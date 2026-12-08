@@ -1,4 +1,4 @@
-/** Mecra provider: diziyou | v0.2.0 */
+/** Mecra provider: diziyou | v0.2.1 */
 var __getOwnPropNames = Object.getOwnPropertyNames;
 var __commonJS = (cb, mod) => function __require() {
   try {
@@ -63,7 +63,9 @@ var require_config = __commonJS({
         justanimeApi: "https://core.justanime.to/api",
         justanimeSite: "https://justanime.to",
         webfilmizle: "https://webfilmizle.com",
-        hotstream: "https://hotstream.club"
+        hotstream: "https://hotstream.club",
+        kotoplay: "https://kotoplay.to",
+        megaplay: "https://megaplay.buzz"
       }
     };
   }
@@ -489,8 +491,8 @@ function buildStreams(info, html, episodeUrl) {
   var hasDub = html.indexOf("turkceDublaj") !== -1;
   if (hasSub) {
     streams.push({
-      name: "DiziYou",
-      title: "DiziYou - T\xFCrk\xE7e Altyaz\u0131l\u0131 (1080p)",
+      name: "DiziYou - T\xFCrk\xE7e Altyaz\u0131l\u0131",
+      title: "T\xFCrk\xE7e Altyaz\u0131l\u0131 (1080p) - altyaz\u0131 Nuvio\u2019dan se\xE7ilir",
       url: STORAGE + "/episodes/" + itemId + "/play.m3u8",
       quality: "1080p",
       format: "hls",
@@ -504,8 +506,8 @@ function buildStreams(info, html, episodeUrl) {
   }
   if (hasDub) {
     streams.push({
-      name: "DiziYou",
-      title: "DiziYou - T\xFCrk\xE7e Dublaj (1080p)",
+      name: "DiziYou - T\xFCrk\xE7e Dublaj",
+      title: "T\xFCrk\xE7e Dublaj (1080p) - dublajl\u0131 ses, altyaz\u0131 yok",
       url: STORAGE + "/episodes/" + itemId + "_tr/play.m3u8",
       quality: "1080p",
       format: "hls",
@@ -514,13 +516,13 @@ function buildStreams(info, html, episodeUrl) {
       provider: "diziyou",
       headers,
       behaviorHints: { notWebReady: true, proxyHeaders: { request: headers } },
-      subtitles: subs
+      subtitles: []
     });
   }
   if (streams.length === 0) {
     streams.push({
-      name: "DiziYou",
-      title: "DiziYou - T\xFCrk\xE7e (1080p)",
+      name: "DiziYou - T\xFCrk\xE7e",
+      title: "T\xFCrk\xE7e (1080p)",
       url: STORAGE + "/episodes/" + itemId + "/play.m3u8",
       quality: "1080p",
       format: "hls",
